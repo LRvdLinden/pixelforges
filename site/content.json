@@ -230,17 +230,6 @@
             "featured": false
         },
         {
-            "id": "wksleutelhangers",
-            "name": "wksleutelhangers.nl",
-            "url": "https://wksleutelhangers.nl",
-            "image": "img/wksleutelhangers.webp",
-            "tags": [
-                "Website Pro"
-            ],
-            "description": "Gepersonaliseerde shirt-sleutelhangers van jouw favoriete land: jouw naam, jouw nummer.",
-            "featured": false
-        },
-        {
             "id": "onsoranje",
             "name": "OnsOranje 2026",
             "url": "https://onsoranje26.nl",
@@ -289,7 +278,7 @@
             "id": "vlagdagen-be",
             "name": "Vlagdagen BE",
             "url": "https://vlagdagen.be",
-            "image": "img/vlagdagen-be.webp",
+            "image": "img/vlagdagen-be-mxd2va1i.webp",
             "tags": [
                 "Website"
             ],

@@ -167,7 +167,7 @@
             "id": "bingr",
             "name": "Bingr",
             "url": "https://bingr.online",
-            "image": "img/bingr-mvz5cd2i.jpg",
+            "image": "img/bingr-mxd2wgn5.webp",
             "tags": [
                 "Website Pro"
             ],
@@ -230,17 +230,6 @@
             "featured": false
         },
         {
-            "id": "onsoranje",
-            "name": "OnsOranje 2026",
-            "url": "https://onsoranje26.nl",
-            "image": "img/onsoranje.webp",
-            "tags": [
-                "Website"
-            ],
-            "description": "Volg Oranje tijdens het WK 2026 met wedstrijden, uitslagen, standen en live updates van het Nederlands elftal.",
-            "featured": false
-        },
-        {
             "id": "worklio",
             "name": "Worklio",
             "url": "https://worklio.nl",
@@ -250,17 +239,6 @@
                 "CRM"
             ],
             "description": "Een platform voor personeelsplanning, urenregistratie en verlofbeheer.",
-            "featured": false
-        },
-        {
-            "id": "uavforecast",
-            "name": "UAV Forecast",
-            "url": "https://uavforecast.nl",
-            "image": "img/uavforecast.webp",
-            "tags": [
-                "Website Pro"
-            ],
-            "description": "Gratis tool voor dronepiloten met gedetailleerd inzicht in wind- en weersomstandigheden, zodat je veilig kunt vliegen.",
             "featured": false
         },
         {

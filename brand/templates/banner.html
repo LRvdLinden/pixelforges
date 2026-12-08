@@ -289,6 +289,28 @@ const L = {
     <div class="abs" style="left:calc(24*var(--u));top:calc(68*var(--u))"><div style="font-weight:800;font-size:calc(22*var(--u));letter-spacing:-.04em;text-transform:uppercase">Wij bouwen <span style="color:var(--lime)">jouw website.</span></div><div style="color:var(--muted);font-size:calc(13*var(--u));margin-top:calc(6*var(--u))">${esc(D.settings.email || "hallo@pixelforges.nl")} · pixelforges.nl</div></div>
     <div class="abs" style="right:calc(24*var(--u));top:50%;transform:translateY(-50%)"><span class="cta" style="height:calc(40*var(--u));font-size:calc(14*var(--u));padding:0 calc(16*var(--u))">${esc(fromPrice())} ${ARROW}</span></div>`,
 
+  // YouTube kanaalbanner 2560x1440. Veilige zone (overal zichtbaar) is 1546x423 in het midden:
+  // x 507-2053, y 508-931. Desktop toont de hele breedte op die hoogte, tv toont alles.
+  "youtube-banner": () => `${BG("66%", "50%", 30)}
+    <div class="abs" style="left:calc(540*var(--u));top:calc(540*var(--u))">${LOGO(36)}</div>
+    <div class="abs" style="left:calc(540*var(--u));top:calc(618*var(--u))">${H1(112)}</div>
+    <div class="abs" style="left:calc(540*var(--u));top:calc(842*var(--u))"><div style="--u:1.15px">${chips(["Webdesign voor MKB en ZZP", "Tutorials en cases", "pixelforges.nl"])}</div></div>
+    <div class="abs" style="left:calc(1530*var(--u));top:calc(500*var(--u));transform:rotate(-4deg)">${WINDOW(600, "jouwbedrijf.nl", .78)}</div>
+    <div class="abs" style="left:calc(1660*var(--u));top:calc(800*var(--u))">${BADGE("Nieuwe video's")}</div>`,
+
+  // YouTube thumbnail-sjabloon 1280x720. Kop via ?t1=...&t2=... ; rechtsonder vrij voor de videoduur.
+  "youtube-thumb": () => {
+    const t1 = P.get("t1") ?? "Website in", t2 = P.get("t2") ?? "2 weken live.";
+    const head = (t1 || t2) ? `<h1 style="font-size:calc(${+P.get("fs") || 112}*var(--u));white-space:normal;line-height:.92">${esc(t1)}<span class="l2">${esc(t2)}</span></h1>` : "";
+    return `${BG("80%", "10%", 12)}
+    <div class="abs" style="left:calc(64*var(--u));top:calc(56*var(--u))">${LOGO(34)}</div>
+    <div class="abs" style="left:calc(64*var(--u));top:calc(190*var(--u));width:calc(680*var(--u))">${head}</div>
+    <div class="abs" style="left:calc(790*var(--u));top:calc(170*var(--u));transform:rotate(-5deg)">${WINDOW(600, "jouwbedrijf.nl", .78)}</div>`;
+  },
+
+  // YouTube video-watermerk 150x150 (transparant): alleen het beeldmerk
+  "youtube-watermark": () => `<div style="position:absolute;inset:0">${MARK().replace("<svg ", '<svg style="width:100%;height:100%;display:block" ')}</div>`,
+
   // Logo's
   "logo-dark": () => `<div style="position:absolute;inset:0;display:grid;place-items:center">${LOGO(120)}</div>`,
   "logo-light": () => `<div style="position:absolute;inset:0;display:grid;place-items:center;color:#0a0a0f">${LOGO(120).replace("<b>Forges</b>", '<b style="color:#0a0a0f">Forges</b>')}</div>`,

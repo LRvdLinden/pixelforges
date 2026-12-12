@@ -98,28 +98,6 @@
     ],
     "projects": [
         {
-            "id": "standr",
-            "name": "Standr",
-            "url": "https://standr.lrvdlinden.app",
-            "image": "img/standr-mxks1r0k.webp",
-            "tags": [
-                "Website Pro"
-            ],
-            "description": "Houd verbruik en kosten van stroom, gas, water en stadsverwarming per maand bij, ook automatisch via Tibber en HomeWizard. Gratis app, zonder account.",
-            "featured": false
-        },
-        {
-            "id": "docr",
-            "name": "Docr",
-            "url": "https://docr.lrvdlinden.app",
-            "image": "img/docr-mxks0lz1.webp",
-            "tags": [
-                "Website"
-            ],
-            "description": "Scan, onderteken en vind alles terug op iPhone en iPad. Gratis, zonder account en zonder reclame.",
-            "featured": false
-        },
-        {
             "id": "splitr",
             "name": "Splitr",
             "url": "https://splitr.lrvdlinden.app",

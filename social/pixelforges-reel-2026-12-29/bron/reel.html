@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><title>PixelForges reel</title>
+<style>
+@font-face{font-family:Inter;font-weight:500;src:url(../../../brand/fonts/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(../../../brand/fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(../../../brand/fonts/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(../../../brand/fonts/inter-latin-800-normal.woff2)}
+@font-face{font-family:JBM;font-weight:500;src:url(../../../brand/fonts/jetbrains-mono-latin-500-normal.woff2)}
+:root{--ink:#0a0a0f;--lime:#d0fb65;--text:#f5f5f7;--muted:#9ca3af}
+*{margin:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+#s{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+.bg{position:absolute;inset:0}
+.dark{background:radial-gradient(ellipse 90% 60% at 50% 38%,#16161f 0%,var(--ink) 70%)}
+.limebg{background:radial-gradient(ellipse 90% 60% at 50% 40%,#dcff7e 0%,var(--lime) 70%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 80% 55% at 50% 40%,#000 20%,transparent 75%)}
+.w{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;font-weight:800;letter-spacing:-.06em;line-height:.9}
+.sm{font-weight:700;letter-spacing:-.04em}
+.dot{display:inline-block;width:.16em;height:.16em;border-radius:50%;margin-left:.04em}
+.caret{display:inline-block;width:.07em;height:.78em;vertical-align:-.04em;margin-left:.03em}
+.pill{position:absolute;left:50%;transform:translateX(-50%);height:118px;padding:0 54px;border-radius:999px;background:var(--lime);color:var(--ink);font:700 58px/118px Inter;letter-spacing:-.03em;white-space:nowrap;box-shadow:0 0 0 10px rgba(208,251,101,.14),0 30px 80px -20px rgba(208,251,101,.55)}
+.p{position:absolute;border-radius:50%}
+</style></head>
+<body><div id="s"></div>
+<script>
+const S = document.getElementById("s");
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eo = k => 1 - Math.pow(1 - cl(k), 3);              // ease-out
+const eio = k => (k = cl(k), k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+const MARK = (bg, fg) => `<svg viewBox="0 0 32 32" style="width:100%;height:100%;display:block"><rect width="32" height="32" rx="9" fill="${bg}"/><g fill="${fg}"><rect x="8" y="7" width="4" height="18" rx="1"/><rect x="12" y="7" width="8" height="4" rx="1"/><rect x="20" y="11" width="4" height="4" rx="1"/><rect x="12" y="15" width="8" height="4" rx="1"/></g><rect x="20" y="21" width="4" height="4" rx="1" fill="${fg}" opacity=".35"/></svg>`;
+
+// Woord dat vanuit grote blur scherp in beeld komt
+function word(txt, { t, t0, y, size, color, dur = .38, from = 1.35, blur = 34, extra = "", cls = "" }) {
+  const k = eo((t - t0) / dur);
+  const sc = lerp(from, 1, k), b = lerp(blur, 0, k), o = cl((t - t0) / .12);
+  return `<div class="w ${cls}" style="top:${y}px;font-size:${size}px;color:${color};opacity:${o};filter:blur(${b}px);transform:scale(${sc})">${txt}${extra}</div>`;
+}
+const dot = (c, pop = 1) => `<span class="dot" style="background:${c};transform:scale(${pop})"></span>`;
+
+// Scènes: [start, eind, functie(t lokaal, t globaal)]
+const SC = [];
+const add = (a, b, f) => SC.push([a, b, f]);
+const Y = 800; // optische middenlijn (boven de Instagram-knoppen)
+
+// 1. Wij
+add(0, .7, t => `<div class="bg limebg"></div>${word("Wij", { t, t0: 0, y: Y, size: 300, color: "var(--ink)", from: 1.12, blur: 18 })}`);
+// 2. bouwen niet
+add(.7, 1.45, t => `<div class="bg dark"></div><div class="grid"></div>
+  <div class="w sm" style="top:${Y - 190}px;font-size:150px;color:var(--text)">Wij</div>
+  ${word("bouwen niet", { t, t0: 0, y: Y, size: 172, color: "var(--text)" })}`);
+// 3. zomaar
+add(1.45, 2.05, t => `<div class="bg limebg"></div>${word("zomaar", { t, t0: 0, y: Y, size: 270, color: "var(--ink)" })}`);
+// 4. websites.
+add(2.05, 3.0, t => {
+  const pop = eo((t - .42) / .22) * (1 + .35 * Math.sin(cl((t - .42) / .3) * Math.PI));
+  return `<div class="bg dark"></div><div class="grid"></div>${word("websites", { t, t0: 0, y: Y, size: 225, color: "var(--text)", extra: dot("var(--lime)", pop) })}`;
+});
+// 5. Punt wordt een gloeiende ring
+add(3.0, 3.9, t => {
+  const k = eio(t / .8), r = lerp(14, 330, k), o = 1 - cl((t - .65) / .25) * .0;
+  const wob = 1 + .06 * Math.sin(t * 9);
+  return `<div class="bg dark"></div>
+  <div class="p" style="left:${540 - r}px;top:${Y + 100 - r}px;width:${2 * r}px;height:${2 * r * wob}px;
+   background:radial-gradient(circle at 62% 30%,rgba(208,251,101,${lerp(1, .55, k)}),rgba(208,251,101,${lerp(1, .06, k)}) ${lerp(60, 55, k)}%,rgba(208,251,101,${lerp(.9, .35, k)}) 70%,transparent 72%);
+   box-shadow:0 0 ${lerp(30, 120, k)}px rgba(208,251,101,.45),inset 0 0 ${lerp(0, 60, k)}px rgba(208,251,101,.55);opacity:${o}"></div>
+  ${k > .3 ? `<div class="p" style="left:${540 + r * .45 - 34}px;top:${Y + 100 - r * .62}px;width:68px;height:68px;background:var(--lime);box-shadow:0 0 50px var(--lime);opacity:${cl((k - .3) / .3)}"></div>` : ""}`;
+});
+// 6. Wij ontwerpen. (typen + wissen) -> Wij ontwikkelen.
+function typed(full, n, caretColor, t) {
+  const on = Math.floor(t * 3.2) % 2 === 0;
+  return full.slice(0, n) + `<span class="caret" style="background:${caretColor};opacity:${on ? 1 : .15}"></span>`;
+}
+add(3.9, 4.85, t => {
+  const full = "ontwerpen", n = t < .5 ? full.length : Math.max(1, Math.round(full.length * (1 - (t - .5) / .4)));
+  const inWord = t < .5 ? word(typed(full, full.length, "var(--lime)", t), { t, t0: 0, y: Y, size: 188, color: "var(--text)", from: 1.25 })
+    : `<div class="w" style="top:${Y}px;font-size:188px;color:var(--text)">${typed(full, n, "var(--lime)", t)}</div>`;
+  return `<div class="bg dark"></div><div class="grid"></div><div class="w sm" style="top:${Y - 190}px;font-size:150px;color:var(--text)">Wij</div>${inWord}`;
+});
+add(4.85, 5.6, t => {
+  const full = "ontwikkelen", n = Math.min(full.length, Math.ceil(t / .36 * full.length));
+  return `<div class="bg limebg"></div><div class="w sm" style="top:${Y - 190}px;font-size:150px;color:var(--ink)">Wij</div>
+  <div class="w" style="top:${Y}px;font-size:168px;color:var(--ink)">${typed(full, n, "var(--ink)", t)}</div>`;
+});
+// 7. Golf met bal en pills
+const PILLS = ["Websites", "Webshops", "Landingspagina's", "Beheer"];
+add(5.6, 8.0, t => {
+  const base = 1180, rise = eio(t / .45);
+  const bump = rise * 230 * (1 + .05 * Math.sin(t * 6));
+  const pts = [];
+  for (let x = -20; x <= 1100; x += 20) { const d = (x - 540) / 210; pts.push(`${x},${base - bump * Math.exp(-d * d)}`); }
+  const path = `M-20,1920 L${pts.join(" L")} L1100,1920 Z`;
+  const by = t < .45 ? lerp(1400, base - bump - 110, eo(t / .45)) : base - bump - 110 + Math.sin(t * 7) * 8;
+  const idx = Math.floor((t - .55) / .45), pk = ((t - .55) % .45) / .45;
+  const pill = t > .55 ? `<div class="pill" style="top:${by - 330}px;opacity:${cl(pk / .2)};transform:translateX(-50%) scale(${lerp(.82, 1, eo(pk / .3))})">${PILLS[Math.min(idx, 3)]}</div>` : "";
+  return `<div class="bg dark"></div><div class="grid"></div>
+  <svg width="1080" height="1920" style="position:absolute;inset:0"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcff7e"/><stop offset="1" stop-color="#b9e64a"/></linearGradient></defs><path d="${path}" fill="url(#g)"/></svg>
+  <div class="p" style="left:${540 - 105}px;top:${by - 105}px;width:210px;height:210px;background:radial-gradient(circle at 35% 30%,#ffffff 0%,#f5f5f7 18%,#c9c9d6 60%,#8b8b9c 100%);box-shadow:0 30px 60px -10px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.2)">
+   <div style="position:absolute;inset:52px">${MARK("transparent", "#0a0a0f")}</div></div>
+  ${pill}`;
+});
+// 8. bezoekers (deeltjes vallen)
+function parts(t, n, color) {
+  let r = 11, out = "";
+  const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < n; i++) {
+    const x = rnd() * 1080, d = 10 + rnd() * 34, sp = 500 + rnd() * 900, delay = rnd() * .5;
+    const y = -60 + (t - delay) * sp + rnd() * 400 - 300;
+    if (t > delay) out += `<div class="p" style="left:${x}px;top:${y}px;width:${d}px;height:${d}px;background:${color};opacity:${.55 + rnd() * .45}"></div>`;
+  }
+  return out;
+}
+add(8.0, 9.2, t => `<div class="bg limebg"></div>${parts(t, 70, "var(--ink)")}
+  <div class="w sm" style="top:${Y - 170}px;font-size:120px;color:var(--ink);opacity:${cl(t / .15)}">Van</div>
+  ${word("bezoekers", { t, t0: .05, y: Y, size: 200, color: "var(--ink)" })}`);
+// 9. naar klanten.
+add(9.2, 10.6, t => {
+  const pop = eo((t - .45) / .22) * (1 + .35 * Math.sin(cl((t - .45) / .3) * Math.PI));
+  return `<div class="bg dark"></div><div class="grid"></div>
+  <div class="w sm" style="top:${Y - 170}px;font-size:120px;color:var(--text);opacity:${cl(t / .15)}">naar</div>
+  ${word("klanten", { t, t0: .05, y: Y, size: 250, color: "var(--text)", extra: dot("var(--lime)", pop) })}`;
+});
+// 10. Logo-eind
+add(10.6, 14.0, t => {
+  const mk = eo(t / .45), ms = lerp(.4, 1, mk);
+  const tag = cl((t - 1.0) / .3), url = cl((t - 1.6) / .3);
+  return `<div class="bg dark"></div><div class="grid"></div>
+  <div style="position:absolute;left:${540 - 110}px;top:${Y - 300}px;width:220px;height:220px;transform:scale(${ms}) rotate(${lerp(-12, 0, mk)}deg);opacity:${cl(t / .15)};filter:drop-shadow(0 30px 70px rgba(208,251,101,.35))">${MARK("#d0fb65", "#0a0a0f")}</div>
+  ${word(`Pixel<span style="color:var(--lime)">Forges</span>`, { t, t0: .3, y: Y - 10, size: 182, color: "var(--text)" })}
+  <div class="w" style="top:${Y + 230}px;font:600 64px Inter;letter-spacing:-.03em;color:var(--text);opacity:${tag};transform:translateY(${lerp(20, 0, eo(tag))}px)">Wij bouwen jouw website.</div>
+  <div class="w" style="top:${Y + 340}px;font:500 44px JBM;letter-spacing:0;color:var(--lime);opacity:${url};transform:translateY(${lerp(20, 0, eo(url))}px)">pixelforges.nl</div>`;
+});
+
+window.DUR = 14.0;
+window.render = T => {
+  const sc = SC.find(([a, b]) => T >= a && T < b) || SC[SC.length - 1];
+  S.innerHTML = sc[2](T - sc[0], T);
+};
+window.render(+new URLSearchParams(location.search).get("t") || 0);
+window.__ready = document.fonts.ready;
+</script></body></html>

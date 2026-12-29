@@ -19,3 +19,8 @@ Korte animatie in lime en zwart met de tekst "Wij bouwen niet zomaar websites. W
 - Voeg in Instagram een nummer toe uit de muziekbibliotheek; het bestand heeft een stil geluidsspoor.
 - Kies als cover het laatste beeld met het logo.
 - Opnieuw maken na tekstwijziging: pas `bron/reel.html` aan en draai `python bron/render.py` vanuit die map.
+
+## Cover
+- `instagram-reel-cover-1080x1920.png`: upload bij "Cover bewerken" > "Toevoegen vanaf camerarol". Tekst en logo staan binnen het middenstuk van 1080×1350, zodat niets wegvalt in je profielraster.
+- `instagram-reel-cover-raster-1080x1350.png`: dezelfde cover als 4:5-uitsnede, voor Facebook of als losse post.
+- Alt-tekst: Donkere cover met het PixelForges-beeldmerk, de kop "Wij bouwen niet zomaar websites." in wit en lime, pixelforges.nl en een lime golf met een witte bal met het logo.

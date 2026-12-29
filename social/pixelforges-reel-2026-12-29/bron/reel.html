@@ -132,6 +132,14 @@ add(10.6, 14.0, t => {
   <div class="w" style="top:${Y + 340}px;font:500 44px JBM;letter-spacing:0;color:var(--lime);opacity:${url};transform:translateY(${lerp(20, 0, eo(url))}px)">pixelforges.nl</div>`;
 });
 
+// Cover 1080x1920: alles binnen het middenstuk van 1080x1350 (profielraster snijdt boven en onder af)
+window.cover = () => { S.innerHTML = `<div class="bg dark"></div><div class="grid"></div>
+  <div style="position:absolute;left:0;right:0;top:1140px;height:900px;overflow:hidden">
+    <svg width="1080" height="900" style="position:absolute;inset:0"><path d="M-20,900 L-20,${260} ${Array.from({length:57},(_, i)=>{const x=i*20-20,d=(x-700)/210;return `L${x},${260-200*Math.exp(-d*d)}`}).join(" ")} L1100,260 L1100,900 Z" fill="#d0fb65"/></svg></div>
+  <div class="p" style="left:595px;top:1095px;width:210px;height:210px;background:radial-gradient(circle at 35% 30%,#fff 0%,#f5f5f7 18%,#c9c9d6 60%,#8b8b9c 100%);box-shadow:0 30px 60px -10px rgba(0,0,0,.6)"><div style="position:absolute;inset:52px">${MARK("transparent","#0a0a0f")}</div></div>
+  <div style="position:absolute;left:90px;top:330px;width:96px;height:96px">${MARK("#d0fb65","#0a0a0f")}</div>
+  <div style="position:absolute;left:90px;top:470px;font:800 150px/.92 Inter;letter-spacing:-.06em;color:var(--text)">Wij bouwen<br>niet zomaar<br><span style="color:var(--lime)">websites</span>${dot("var(--lime)")}</div>
+  <div style="position:absolute;left:90px;top:1000px;font:500 40px JBM;color:var(--muted)">pixelforges.nl</div>`; };
 window.DUR = 14.0;
 window.render = T => {
   const sc = SC.find(([a, b]) => T >= a && T < b) || SC[SC.length - 1];

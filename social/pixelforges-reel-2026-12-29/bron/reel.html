@@ -87,15 +87,16 @@ const PILLS = ["Websites", "Webshops", "Landingspagina's", "Beheer"];
 add(5.6, 8.0, t => {
   const base = 1180, rise = eio(t / .45);
   const bump = rise * 230 * (1 + .05 * Math.sin(t * 6));
+  const bx = 540 + (t > .45 ? 230 * Math.sin((t - .45) * Math.PI / .9) : 0);
   const pts = [];
-  for (let x = -20; x <= 1100; x += 20) { const d = (x - 540) / 210; pts.push(`${x},${base - bump * Math.exp(-d * d)}`); }
+  for (let x = -20; x <= 1100; x += 20) { const d = (x - bx) / 210; pts.push(`${x},${base - bump * Math.exp(-d * d)}`); }
   const path = `M-20,1920 L${pts.join(" L")} L1100,1920 Z`;
   const by = t < .45 ? lerp(1400, base - bump - 110, eo(t / .45)) : base - bump - 110 + Math.sin(t * 7) * 8;
   const idx = Math.floor((t - .55) / .45), pk = ((t - .55) % .45) / .45;
-  const pill = t > .55 ? `<div class="pill" style="top:${by - 330}px;opacity:${cl(pk / .2)};transform:translateX(-50%) scale(${lerp(.82, 1, eo(pk / .3))})">${PILLS[Math.min(idx, 3)]}</div>` : "";
+  const pill = t > .55 ? `<div class="pill" style="left:${cl(bx, 300, 780)}px;top:${by - 330}px;opacity:${cl(pk / .2)};transform:translateX(-50%) scale(${lerp(.82, 1, eo(pk / .3))})">${PILLS[Math.min(idx, 3)]}</div>` : "";
   return `<div class="bg dark"></div><div class="grid"></div>
   <svg width="1080" height="1920" style="position:absolute;inset:0"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcff7e"/><stop offset="1" stop-color="#b9e64a"/></linearGradient></defs><path d="${path}" fill="url(#g)"/></svg>
-  <div class="p" style="left:${540 - 105}px;top:${by - 105}px;width:210px;height:210px;background:radial-gradient(circle at 35% 30%,#ffffff 0%,#f5f5f7 18%,#c9c9d6 60%,#8b8b9c 100%);box-shadow:0 30px 60px -10px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.2)">
+  <div class="p" style="left:${bx - 105}px;top:${by - 105}px;width:210px;height:210px;transform:rotate(${(bx - 540) / 105}rad);background:radial-gradient(circle at 35% 30%,#ffffff 0%,#f5f5f7 18%,#c9c9d6 60%,#8b8b9c 100%);box-shadow:0 30px 60px -10px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.2)">
    <div style="position:absolute;inset:52px">${MARK("transparent", "#0a0a0f")}</div></div>
   ${pill}`;
 });

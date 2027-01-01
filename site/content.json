@@ -98,6 +98,17 @@
     ],
     "projects": [
         {
+            "id": "shotkit",
+            "name": "ShotKit",
+            "url": "https://shotkit.lrvdlinden.app",
+            "image": "img/shotkit-myd46ro4.webp",
+            "tags": [
+                "Website"
+            ],
+            "description": "ShotKit is een snelle screenshot-app voor de Mac: gebied, venster of scherm vastleggen, tekenen, vervagen, tekst kopiëren, vastpinnen en opnemen als video of GIF.",
+            "featured": false
+        },
+        {
             "id": "jigglr",
             "name": "Jigglr",
             "url": "https://jigglr.lrvdlinden.app",

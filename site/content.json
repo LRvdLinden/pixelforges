@@ -98,6 +98,17 @@
     ],
     "projects": [
         {
+            "id": "hectometerpaal",
+            "name": "Hectometerpaal",
+            "url": "https://hectometerpaal.lrvdlinden.app",
+            "image": "img/hectometerpaal-mydd0iv5.webp",
+            "tags": [
+                "Website"
+            ],
+            "description": "Vind elke hectometerpaal langs de A- en N-wegen. Met kaart, verkeersdrukte, matrixborden, maximumsnelheid en de paal waar je nu staat.",
+            "featured": false
+        },
+        {
             "id": "backuptools",
             "name": "BackupTools",
             "url": "https://backuptools.lrvdlinden.app",

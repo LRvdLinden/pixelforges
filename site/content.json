@@ -98,6 +98,17 @@
     ],
     "projects": [
         {
+            "id": "jigglr",
+            "name": "Jigglr",
+            "url": "https://jigglr.lrvdlinden.app",
+            "image": "img/jigglr-myd44bep.webp",
+            "tags": [
+                "Website"
+            ],
+            "description": "Gratis app voor Mac en Windows die slaapstand voorkomt en je status actief houdt. Met timers, planning en slimme pauzes. Verzamelt niets.",
+            "featured": false
+        },
+        {
             "id": "routevrij",
             "name": "Routevrij",
             "url": "https://routevrij.lrvdlinden.app",

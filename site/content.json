@@ -98,6 +98,17 @@
     ],
     "projects": [
         {
+            "id": "backuptools",
+            "name": "BackupTools",
+            "url": "https://backuptools.lrvdlinden.app",
+            "image": "img/backuptools-myd55mje.webp",
+            "tags": [
+                "Website"
+            ],
+            "description": "Automatic backups to your NAS or cloud, snapshots, Flow repair, widgets and a full web interface for Homey Pro. Free.",
+            "featured": false
+        },
+        {
             "id": "healthlink",
             "name": "HealthLink",
             "url": "https://healthlink.lrvdlinden.app",

@@ -98,6 +98,28 @@
     ],
     "projects": [
         {
+            "id": "routevrij",
+            "name": "Routevrij",
+            "url": "https://routevrij.lrvdlinden.app",
+            "image": "img/routevrij-myd40k2z.webp",
+            "tags": [
+                "Website"
+            ],
+            "description": "Navigeer met stem, rijstroken en live verkeer in Nederland, België en Duitsland. Zonder account, zonder reclame en zonder tracking. Gratis.",
+            "featured": false
+        },
+        {
+            "id": "laadvrij",
+            "name": "Laadvrij",
+            "url": "https://laadvrij.lrvdlinden.app",
+            "image": "img/laadvrij-myd408gz.webp",
+            "tags": [
+                "Website"
+            ],
+            "description": "Krijg een melding zodra je laadpaal vrij is en navigeer erheen met live verkeer en laadstops. Gratis app voor iPhone, iPad, Apple Watch en Android.",
+            "featured": false
+        },
+        {
             "id": "standr",
             "name": "Standr",
             "url": "https://standr.lrvdlinden.app",

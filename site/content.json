@@ -98,6 +98,17 @@
     ],
     "projects": [
         {
+            "id": "healthlink",
+            "name": "HealthLink",
+            "url": "https://healthlink.lrvdlinden.app",
+            "image": "img/healthlink-myd50idg.webp",
+            "tags": [
+                "Website"
+            ],
+            "description": "Stuur stappen, hartslag, slaap, HRV, workouts en 180+ andere Apple Health-waarden rechtstreeks naar je eigen Homey. Start Flows en toon widgets. Gratis.",
+            "featured": false
+        },
+        {
             "id": "shotkit",
             "name": "ShotKit",
             "url": "https://shotkit.lrvdlinden.app",

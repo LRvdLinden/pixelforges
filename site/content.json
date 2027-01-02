@@ -98,6 +98,17 @@
     ],
     "projects": [
         {
+            "id": "receptr",
+            "name": "Receptr",
+            "url": "https://receptr.net",
+            "image": "img/receptr-myeq6fsy.webp",
+            "tags": [
+                "Website"
+            ],
+            "description": "Vetarme, eiwitrijke recepten met minder kcal voor ontbijt, lunch, diner en toetje. Met foto, ingrediënten, uitleg en kcal per portie.",
+            "featured": false
+        },
+        {
             "id": "weerzo",
             "name": "WeerZo",
             "url": "https://weerzo.lrvdlinden.app",

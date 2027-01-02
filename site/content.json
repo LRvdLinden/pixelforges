@@ -98,6 +98,17 @@
     ],
     "projects": [
         {
+            "id": "weerzo",
+            "name": "WeerZo",
+            "url": "https://weerzo.lrvdlinden.app",
+            "image": "img/weerzo-myebd6i3.jpg",
+            "tags": [
+                "Website"
+            ],
+            "description": "Het weer in jouw plaats: regen per kwartier voor de komende 2 uur, buienradar, 14-daagse verwachting en KNMI-waarschuwingen. Gratis en zonder reclame.",
+            "featured": false
+        },
+        {
             "id": "hectometerpaal",
             "name": "Hectometerpaal",
             "url": "https://hectometerpaal.lrvdlinden.app",
